@@ -23,7 +23,7 @@ Public disclosure URL: https://royalcub.in/#data-disclosure (opens the Data Disc
 <link rel="apple-touch-icon" id="fav2">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#050d45">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="RoyalCub Jobs (Royal Cub, royalcubjobs) is a hyper-local job portal. Find work, post vacancies and hire trusted plumbers and electricians near you.">
 <meta name="keywords" content="Royal Cub, RoyalCub Jobs, royalcub jobs, royalcubjobs, Royalcub Jobs, Royal Cub Jobs, Royal, local jobs, hire plumber, hire electrician, find work near me">
 <meta name="application-name" content="RoyalCub Jobs">
@@ -1792,6 +1792,119 @@ body:not(.out,.onb,.adm,.tncv,.tnc2) .sheet:has(#sbar){margin-top:-30px}
 .blikes:hover,.blikes:focus-visible{border-color:#e5334b;outline:none}
 .pvbar .bcount{margin-left:auto;display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 8px;border-radius:99px;background:var(--soft);color:var(--mute);font-size:12px;font-weight:700}
 </style>
+<style id="rc-skin">
+/* ===== RC UI v5 - Figma skin ===== */
+:root{--plum:#8E90E9;--plum2:#7C7EDB;--ink:#202020;--mute:#6F6F78;--page:#F2F2F2;--bg:#FFFFFF;--soft:#F8F8F8;--card:#F8F8F8;--line:#E6E6EE;--g1:#E9E9FB;--g2:#F7F7FF;--navy:#8E90E9;--navy2:#7C7EDB;--navytx:#202020;--accent:#FF3624;--ptint:#F3F3FD;--ptint2:#F5F5FD;--cnt:#A3A3A3;--fld:#FCFCFC;--fldb:#ECECF2;--sh:0 6px 24px rgba(142,144,233,.16);--cardbg:#FFFFFF;--panel:#FFFFFF}
+:root[data-theme="dark"]{--plum:#8E90E9;--plum2:#A9ABF2;--ink:#f3eef6;--mute:#a49eae;--page:#0F0C14;--bg:#17121c;--soft:#221b29;--card:#241d2c;--line:#352b3e;--g1:#1b2a40;--g2:#3a1a2e;--navy:#3A3B78;--navy2:#2F3066;--navytx:#C9CAFF;--ptint:#25263f;--ptint2:#222339;--cnt:#8c8697;--fld:#221b29;--fldb:#352b3e;--sh:none;--cardbg:#17121c;--panel:#0F0B14}
+body{background:var(--page)}
+
+/* header: white bar, rounded bottom, primary menu button, bell with red badge */
+.hero{background:var(--page)!important;padding:0!important}
+.top{background:var(--bg);padding:14px 20px 16px;gap:12px;border-radius:0 0 32px 32px;box-shadow:0 2px 18px rgba(32,32,60,.05)}
+.top .ic{border:0}
+.top .ic.menu,.top .ic.backb,:root[data-theme="dark"] .top .ic.menu,:root[data-theme="dark"] .top .ic.backb{background:var(--plum);color:#fff;box-shadow:none;border:0;border-radius:14px;width:48px;height:48px}
+.top .brand{justify-content:flex-start;flex:1}
+.top .bell{color:var(--ink)}
+.top .bell b{top:-6px;right:-6px;box-shadow:0 0 0 2px var(--bg)}
+
+/* white content sheet on the grey page (matches the specificity of the older overlap rules so the banner is never covered) */
+.sheet{margin-top:14px;background:var(--bg);border-radius:32px 32px 0 0;padding-top:22px;padding-bottom:120px;min-height:62vh}
+body:not(.out,.onb,.adm,.tncv,.tnc2) .sheet,body:not(.out,.onb,.adm,.tncv,.tnc2) .sheet:has(#sbar){margin-top:14px;padding-top:22px;border-radius:32px 32px 0 0;box-shadow:none}
+.sbar{background:var(--bg)}
+
+/* search: soft field + separate location button */
+.sf{background:var(--fld);border:1px solid var(--fldb);border-radius:20px;min-height:56px}
+.sf input::placeholder{color:#B2B2B2}
+.namesf .sfi{order:3;color:#7d7d86}.namesf input{order:1}.namesf .clr{order:2}
+.sbar .sbox .locbtn,.sheet:has(#sbar) .sbar .sbox .locbtn{width:56px;height:56px;border-radius:18px;background:var(--bg);border:1px solid var(--fldb);color:#FF0C0C}
+
+/* section headings: grey counts */
+.row>span,.row .wkh>span,.sbar~.row>span,.sbar~.row .wkh>span{color:var(--cnt)}
+.st{color:#585858}
+:root[data-theme="dark"] .st{color:var(--mute)}
+
+/* status: rounded avatars, purple ring for unseen */
+.sbar~.status .av.ring{box-shadow:inset 0 0 0 2px #6B21FD,inset 0 0 0 4px var(--bg)}
+.sbar~.status .av.ring.seen{box-shadow:inset 0 0 0 2px #D9D9E4,inset 0 0 0 4px var(--bg)}
+.av.addt{background:var(--ptint);color:var(--plum)}
+
+/* categories: lavender cards, pastel icon tiles with black glyphs, selected = primary outline */
+.cat{position:relative;background:var(--ptint2)!important;border:0;box-shadow:none}
+.cat[aria-pressed=true],.cat[aria-pressed=true]:hover{background:var(--ptint)!important;box-shadow:inset 0 0 0 2px var(--plum)!important;border:0!important;outline:0}
+.cats .cat .ce{background:color-mix(in srgb,var(--c,var(--plum)) 24%,#fff)!important;color:#111!important;box-shadow:none!important}
+.cat small{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* post cards */
+.job,.list .job,.list .job.svcm,.sheet:has(#sbar) .job{background:var(--card)!important;border:0;box-shadow:none}
+.list .job.svcm{height:auto!important;min-height:0!important;overflow:visible!important;gap:10px}
+.svcm .sm-top{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"av id" "av tag";column-gap:12px;row-gap:6px;align-items:center}
+.svcm .sm-top .av{grid-area:av;align-self:start;width:48px;height:48px;border-radius:14px}
+.svcm .sm-id{grid-area:id}
+.svcm .sm-top .tag,.list .job .tag,.list .job.svcm .tag{grid-area:tag;justify-self:start;max-width:100%;background:var(--plum);color:#fff;border-radius:99px;font-weight:600}
+.svcm .sm-rate b,.svcm .sm-rate b{color:var(--plum)!important}
+.svcm .sm-foot{gap:14px}
+.svcm .smbk,.btn.booknow{border-radius:14px;min-height:48px}
+/* every Book Now uses the primary colour (was green/blue) */
+.svcm .smbk,.svbook,#bookD .gbtn,.btn.pitchb.booknow{background:var(--plum)!important;border-color:var(--plum)!important;color:#fff!important}
+.svcm .smbk:hover,.svbook:hover,#bookD .gbtn:hover,.btn.pitchb.booknow:hover,.btn.pitchb.booknow:focus-visible,.btn.pitchb.booknow:active{background:var(--plum2)!important;border-color:var(--plum2)!important;color:#fff!important}
+#bookD .gbtn.out,#bookD .gbtn.out:hover{background:transparent!important;color:var(--plum)!important;border-color:var(--plum)!important}
+.svcm .smbk{flex:1 1 auto;max-width:58%}
+.sm-d{color:color-mix(in srgb,var(--ink) 82%,transparent)}
+
+/* leftover pink accents of the old palette -> primary */
+.svprice b{color:var(--plum)!important}
+.newpop{background:var(--plum)}
+.dx.cal{color:var(--plum)}
+
+/* bottom nav: primary bar, slate inactive, white active with indicator, red badge */
+.nav{background:var(--plum)!important;border-radius:32px 32px 0 0;padding-top:14px;box-shadow:0 -6px 24px rgba(60,60,140,.14)}
+.nav button{color:#4C4D7E;opacity:1}
+:root[data-theme="dark"] .nav button{color:#C9CAFF}
+.nav button[aria-current=page],:root[data-theme="dark"] .nav button[aria-current=page]{color:#fff}
+.nav button[aria-current=page]::before{content:"";position:absolute;top:-14px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:0 0 6px 6px;background:#fff}
+.nav .dot,.side .dot{box-shadow:0 0 0 2px var(--plum);background:#FF3624}
+
+/* desktop sidebar in the same primary colour */
+.side button{color:#4C4D7E}
+:root[data-theme="dark"] .side button{color:#C9CAFF}
+.side button[aria-current=page]{color:#fff;background:rgba(255,255,255,.24)}
+.sidepro{background:rgba(255,255,255,.22);color:#fff}
+
+/* ---- ad section: grey zone between the header and the white sheet ---- */
+.adwrap{display:none;margin:16px var(--sidepad,16px) 0}
+body.hv .adwrap{display:block}
+body.onb .adwrap,body.out .adwrap,body.adm .adwrap{display:none}
+.adcap{margin:0 6px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cnt)}
+.adhero{position:relative}
+.adreal{position:absolute;left:0;top:0;width:100%;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
+.adhero:has(ins.adsbygoogle[data-ad-status="filled"]) .adreal{position:static;height:auto;overflow:hidden;visibility:visible;pointer-events:auto;border-radius:24px;background:var(--bg)}
+.adhero:has(ins.adsbygoogle[data-ad-status="filled"]) .adhouse{display:none}
+.adhouse{position:relative;overflow:hidden;isolation:isolate;border-radius:32px;background:#6B21FD;color:#fff;display:grid;grid-template-columns:40% minmax(0,1fr);min-height:clamp(172px,46vw,200px)}
+.adhouse::before{content:"";position:absolute;z-index:-1;left:-6%;top:-58%;height:160%;aspect-ratio:1;border-radius:50%;background:#8B11CD}
+.adhouse::after{content:"";position:absolute;z-index:-1;left:15%;bottom:-82%;height:128%;aspect-ratio:1;border-radius:50%;background:#354ADA}
+.adh-ill{position:absolute;left:0;bottom:0;width:40%;height:100%;display:flex;align-items:flex-end;justify-content:center;padding-left:6px;overflow:hidden}
+.adh-ill svg,.adh-ill img{display:block;height:92%;width:auto;max-width:100%;object-fit:contain}
+.adh-body{grid-column:2;display:grid;align-content:center;gap:4px;min-width:0;padding:16px 18px 14px 4px}
+.adh-t{margin:0;font-size:clamp(18px,5.4vw,36px);line-height:1.12;font-weight:800;letter-spacing:-.01em}
+.adh-s{margin:0;font-size:clamp(11px,3vw,17px);opacity:.9;line-height:1.3}
+.adh-row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:6px}
+.adh-o b,.adh-st b{display:block;line-height:1.1;font-weight:800}
+.adh-o b{color:#FEB404;font-size:clamp(16px,4.6vw,30px)}
+.adh-st b{font-size:clamp(15px,4.2vw,28px)}
+.adh-o small,.adh-st small{display:block;font-size:clamp(10px,2.7vw,14px);font-weight:600;line-height:1.25}
+.adh-st{text-align:right}.adh-st small{opacity:.88}
+.adh-cta{justify-self:end;margin-top:8px;background:#FEB404;color:#fff;border-radius:12px;padding:9px 22px;font-weight:700;font-size:clamp(12px,3.4vw,18px);min-height:40px}
+.adh-cta:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.feedad{border-radius:22px}
+@media (min-width:960px){
+ .adwrap{margin-top:18px}
+ .sheet{padding-bottom:40px}
+ .adhouse{grid-template-columns:34% minmax(0,1fr);min-height:clamp(220px,19vw,280px)}
+ .adh-ill{width:34%}
+ .adh-body{padding:22px 32px 20px 8px;gap:8px;max-width:760px}
+ .adh-cta{padding:12px 34px}
+}
+</style>
 </head>
 <body><noscript><div style="padding:20px;font-family:sans-serif"><h1>RoyalCub Jobs</h1><p>RoyalCub Jobs (royalcub.in) is a hyper-local platform that connects clients with service providers. This page lists all data the platform collects, why, and who can see it. Before you message, book or apply, the app asks you to accept this notice.</p><div class="dcrow"><div><b>Phone number</b><span class="dctag">Account</span></div><p>Entered when you create your account and editable in your profile. Used as your account contact number and so our team can reach you about your account or a report. It is not shown on your public profile, posts or cards, and other users only see it if you type it into a message yourself. Visible to platform administrators. Never sold.</p></div><div class="dcrow"><div><b>Location</b><span class="dctag">Account & posts</span></div><p>The town or district you type into your profile, vacancies and services. We do not use GPS and never read your device’s location. It is shown on your profile and posts so people nearby can find you; you can hide your profile in Settings › Privacy.</p></div><div class="dcrow"><div><b>Name, email, age and password</b><span class="dctag">Account</span></div><p>Needed to create and secure your account. Name and designation appear on your posts. Email, age and password are not shown to other users.</p></div><div class="dcrow"><div><b>Photo, posts and reviews</b><span class="dctag">Content you create</span></div><p>Profile photo, vacancies, services, status posts, comments, likes, follows and reviews you choose to add. Public to other users of the platform.</p></div><div class="dcrow"><div><b>Messages, offers and bookings</b><span class="dctag">Connecting with others</span></div><p>Chat messages, price offers and booking requests you send are visible to the person you send them to, and to administrators when a report is made.</p></div><div class="dcrow"><div><b>Provider verification details</b><span class="dctag">Optional</span></div><p>If you apply for the Verified badge: document type, document number, issuing authority, region, expiry date and regional safety check details. Visible to administrators who review them and stored in the shared platform database. A certificate image you attach stays on your own device and is not uploaded.</p></div><div class="dcrow"><div><b>Notifications and device data</b><span class="dctag">Optional</span></div><p>A push-notification token if you allow notifications, and basic app settings saved on your device. Used only to deliver alerts you asked for.</p></div><div class="dcrow"><div><b>Support requests</b><span class="dctag">Optional</span></div><p>Anything you write in Help & Support or a report, with your name and email, so we can reply.</p></div><div class="dcrow"><div><b>Google sign-in and advertising</b><span class="dctag">Third parties</span></div><p>If you use Google sign-in we receive your Google name, email and account ID only. The platform shows Google AdSense ads; Google may use cookies or advertising identifiers to show and measure ads, under Google’s own policies and your Google ad settings.</p></div><p class="dcnote"><b>Your choices.</b> You can withdraw data consent at any time in Settings › Data usage consent, and you can delete your account and data in Settings › Delete Permanently. We do not sell personal data. Questions: use Help &amp; Support in the app.</p><p class="dcnote">Version 1.0 · Updated 28 November 2026</p><p>Please enable JavaScript to use the app.</p></div></noscript>
 <div id="splash" role="presentation" aria-hidden="true" onclick="hideSplash()"><div class="sp-in"><div class="sp-ring"></div><div class="sp-logo"><img id="spl" alt=""></div><p class="sp-tag">Hire fast. Work smart.</p><div class="sp-bar"><i></i></div></div></div>
@@ -1811,6 +1924,10 @@ body:not(.out,.onb,.adm,.tncv,.tnc2) .sheet:has(#sbar){margin-top:-30px}
    <button class="bell" id="bellB" aria-label="Notifications" onclick="go('notifications')"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7zM10 20h4"/></svg><b id="bn">0</b></button>
   </div>
  </header>
+ <section class="adwrap" id="adTop" aria-label="Advertisement">
+  <p class="adcap">Advertisement</p>
+  <div class="adhero"><div class="adhouse" id="adHouse"></div><div class="adreal" id="adReal"></div></div>
+ </section>
  <main class="sheet" id="view"></main>
 </div>
 </div>
@@ -2199,7 +2316,7 @@ const save=()=>{sessSave();let done=false;try{localStorage.setItem("rcj",JSON.st
  if(!done){try{localStorage.setItem("rcj",JSON.stringify(S,slimRep));console.warn("RoyalCub: storage is almost full, large photos were left out of the saved copy.")}catch(e){console.warn("RoyalCub: couldn't save app data on this device (storage full). You stay logged in.")}}
  cSched()};
 S.profile=S.profile||{name:S.name,age:"",email:"",phone:""};
-function applyTheme(){if(!S.themeV2){S.theme="dark";S.themeV2=1}if(S.theme!=="light")S.theme="dark";document.documentElement.dataset.theme=S.theme}applyTheme();
+function applyTheme(){if(!S.themeV3){S.theme="light";S.themeV3=1}if(S.theme!=="dark")S.theme="light";document.documentElement.dataset.theme=S.theme}applyTheme();
 const SV=d=>`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="${d}"/></svg>`;
 const IC={home:SV("M12 2.6 2 11.4h3V21h5.5v-6h3v6H19v-9.6h3z"),
  add:SV("M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4z"),
@@ -2735,7 +2852,7 @@ async function bShare(id){const p=S.posts.find(x=>String(x.id)===String(id));if(
  try{if(navigator.share){await navigator.share({title:"RoyalCub Jobs Feed",text:txt,url});return}}catch(e){if(e&&e.name==="AbortError")return}
  try{await navigator.clipboard.writeText(txt+" "+url);toast("Link copied to clipboard")}catch(e){toast("Couldn’t share from this browser")}}
 function pruneStories(){const n=Date.now(),L=S.stories||[];L.forEach(x=>{if(!x.ts)x.ts=n});const k=L.filter(x=>n-x.ts<864e5);if(k.length===L.length)return false;S.stories=k;try{save()}catch(e){}return true}
-function render(){pruneStories();pruneBoard();syncCats();if(S.view==="admin"&&!isAdmin())S.view="home";document.body.classList.toggle("adm",!S.out&&S.view==="admin");document.body.classList.toggle("tncv",!S.out&&!needTnc()&&S.view==="terms");document.body.classList.toggle("addv",!S.out&&S.view==="add");document.body.classList.toggle("fullv",!S.out&&(S.view==="profile"||S.view==="settings"));document.body.classList.toggle("out",S.out);document.body.classList.toggle("onb",!S.out&&needTnc());document.body.classList.toggle("tnc2",!S.out&&needTnc()&&onbStep===2);document.body.classList.toggle("chatopen",!S.out&&S.view==="chat"&&!!S.thread);const keepY=(!S.out&&lastV===S.view&&!navJump)?scrollY:null;const fk=(!S.out&&S.view==="add"&&lastV==="add"&&!navJump)?snapForm():null;navJump=false;if(keepY!==null){try{view.style.minHeight=view.offsetHeight+"px"}catch(e){}}nav();vv();
+function render(){pruneStories();pruneBoard();syncCats();if(S.view==="admin"&&!isAdmin())S.view="home";document.body.classList.toggle("adm",!S.out&&S.view==="admin");document.body.classList.toggle("hv",!S.out&&!needTnc()&&S.view==="home");document.body.classList.toggle("tncv",!S.out&&!needTnc()&&S.view==="terms");document.body.classList.toggle("addv",!S.out&&S.view==="add");document.body.classList.toggle("fullv",!S.out&&(S.view==="profile"||S.view==="settings"));document.body.classList.toggle("out",S.out);document.body.classList.toggle("onb",!S.out&&needTnc());document.body.classList.toggle("tnc2",!S.out&&needTnc()&&onbStep===2);document.body.classList.toggle("chatopen",!S.out&&S.view==="chat"&&!!S.thread);const keepY=(!S.out&&lastV===S.view&&!navJump)?scrollY:null;const fk=(!S.out&&S.view==="add"&&lastV==="add"&&!navJump)?snapForm():null;navJump=false;if(keepY!==null){try{view.style.minHeight=view.offsetHeight+"px"}catch(e){}}nav();vv();
  if(S.out){view.innerHTML=authView();lastV="";initGoogle();return}
   if(needTnc()){view.innerHTML=onbView();lastV="";return}
  const VIEWS={home,add,board,about:aboutPage,svc:svcPage,post:postPage,likes:likedPage,chat,settings,profile,history:historyView,support,terms,admin,notifications:notifView};(VIEWS[S.view]||home)();if(fk)restoreForm(fk);fillLocs();lastV=S.view;if(keepY!==null){if(Math.abs(scrollY-keepY)>2)scrollTo({top:keepY,behavior:"instant"});requestAnimationFrame(()=>{if(Math.abs(scrollY-keepY)>2)scrollTo({top:keepY,behavior:"instant"});view.style.minHeight=""})}save()}
@@ -2875,6 +2992,21 @@ function pickCat(c){S.cat=c;HS.reveal=1;S.q="";S.qloc="";sOpen=false;sMore=false
 const CHL=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>`,CHR=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>`;
 function scrollCats(d){const c=document.getElementById("cats");if(c)c.scrollBy({left:d*c.clientWidth*.8,behavior:"smooth"})}
 function catEdges(){const c=document.getElementById("cats"),l=document.getElementById("cl"),r=document.getElementById("cr");if(!c||!l||!r)return;l.disabled=c.scrollLeft<4;r.disabled=c.scrollLeft+c.clientWidth>=c.scrollWidth-4}
+/* ---------- Ad section (Home) ----------
+   Sits above the content on phone and desktop. It is a real Google AdSense unit (same publisher as the Feed banner). The <ins> is created
+   once and left in place, so re-rendering the app never requests another ad. Until an ad is filled (or if ads are blocked / offline) the
+   space shows the house promo below, so the layout never jumps or shows a hole. Customise via window.RC_CONFIG.houseAd / adSlotHome. */
+const AD_CLIENT="ca-pub-9481705889151315",AD_SLOT_HOME=String((CFG&&CFG.adSlotHome)||"3097990831");
+const HOUSE_AD=Object.assign({title:"Care Taker Nurse",sub:"Working in a multi-specialty hospital",offer:"30% Off",offerSub:"For your booking",stat:"5 Years",statSub:"of hospital experience",cta:"Book Now",cat:"Nursing",img:""},(CFG&&CFG.houseAd)||{});
+const NURSE_SVG='<svg viewBox="0 0 160 200" aria-hidden="true" focusable="false"><path d="M6 200c0-40 31-60 74-60s74 20 74 60z" fill="#2F7BE0"/><rect x="68" y="108" width="24" height="38" rx="10" fill="#F1BE9B"/><path d="M56 142l24 32 24-32c10 6 20 14 26 26l8 32H22l8-32c6-12 16-20 26-26z" fill="#2569C9"/><path d="M62 142l18 26 18-26z" fill="#F8D2B4"/><ellipse cx="80" cy="84" rx="33" ry="39" fill="#F8D2B4"/><path d="M45 88c-8-42 14-66 40-66 31 0 45 26 33 66-3-26-14-38-40-40-19 0-30 11-33 40z" fill="#4B2A1D"/><circle cx="68" cy="88" r="3.2" fill="#3A2A25"/><circle cx="92" cy="88" r="3.2" fill="#3A2A25"/><path d="M69 103c6 7 16 7 22 0" stroke="#C0594C" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="60" cy="99" r="5" fill="#F3A9A0" opacity=".55"/><circle cx="100" cy="99" r="5" fill="#F3A9A0" opacity=".55"/><path d="M50 152c-7 22 1 40 18 46" stroke="#D5DCEC" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+const adHouseHTML=()=>`<span class="adh-ill" aria-hidden="true">${HOUSE_AD.img?`<img src="${esc(HOUSE_AD.img)}" alt="">`:NURSE_SVG}</span><div class="adh-body"><h3 class="adh-t">${esc(HOUSE_AD.title)}</h3><p class="adh-s">${esc(HOUSE_AD.sub)}</p><div class="adh-row"><div class="adh-o"><b>${esc(HOUSE_AD.offer)}</b><small>${esc(HOUSE_AD.offerSub)}</small></div><div class="adh-st"><b>${esc(HOUSE_AD.stat)}</b><small>${esc(HOUSE_AD.statSub)}</small></div></div><button type="button" class="adh-cta" onclick="adCTA()">${esc(HOUSE_AD.cta)}</button></div>`;
+let homeAdEl=null;
+function adShow(){const h=document.getElementById("adReal"),hs=document.getElementById("adHouse");if(!h||!hs)return;
+ if(!hs.firstChild)hs.innerHTML=adHouseHTML();
+ if(homeAdEl||!h.offsetWidth)return;
+ const a=document.createElement("ins");a.className="adsbygoogle";a.style.display="block";a.setAttribute("data-ad-client",AD_CLIENT);a.setAttribute("data-ad-slot",AD_SLOT_HOME);a.setAttribute("data-ad-format","auto");a.setAttribute("data-full-width-responsive","true");
+ h.appendChild(a);homeAdEl=a;try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}
+function adCTA(){if(HOUSE_AD.cat&&CATS.includes(HOUSE_AD.cat))pickCat(HOUSE_AD.cat);setTimeout(()=>{const e=document.querySelector(".wkrow");if(e)e.scrollIntoView({behavior:"smooth",block:"start"})},60)}
 function home(){
  syncCats();const prevC=document.getElementById("cats"),y0=prevC?scrollY:null;{const a=document.getElementById("cats"),b=document.querySelector("#view .status");if(a)HS.cats=a.scrollLeft;if(b)HS.st=b.scrollLeft}
  const jobs=shown(),svcs=shownS(),aus=authors(),src=S.services;const web=isWeb();
@@ -2891,13 +3023,13 @@ function home(){
  <div class="row"><h2>Status</h2><span>${String(aus.length).padStart(2,"0")}</span></div>
  <div class="status"><button class="st" onclick="openAdd()" aria-label="Add status post">${photoOf(S.name)?`<div class="av addt hasph" style="${abg(S.name)}"><span class="plusb" aria-hidden="true">${DI.plus}</span></div>`:`<div class="av addt">${DI.plus}</div>`}<b>Add</b></button>${aus.map(n=>{const me=n===S.name,l=S.stories.filter(x=>x.by===n),seen=me||l.every(x=>x.v.includes(S.name)),tot=l.reduce((a,x)=>a+x.v.length,0);
  return `<button class="st" data-n="${esc(n)}" onclick="openStory(this.dataset.n)" aria-label="${me?`Your status, ${tot} views`:`View status of ${esc(n)}`}"><div class="av ring ${seen?"seen":""}" style="${abg(n)}">${ait(n)}</div><b>${me?"You":esc(n.split(" ")[0])}</b>${me?`<small>${DI.eye}${tot}</small>`:""}</button>`}).join("")}</div>
- <div class="row"><h2>Categories</h2><span>${String(CATS.length-1).padStart(2,"0")}</span></div>
+ <div class="row"><h2>Category</h2><span>${String(CATS.length-1).padStart(2,"0")}</span></div>
  <div class="catwrap"><button class="cnav l" id="cl" onclick="scrollCats(-1)" aria-label="Scroll categories left" disabled>${CHL}</button><div class="cats" id="cats" role="group" aria-label="Filter posts by category" onscroll="catEdges()"><button class="cat" style="--c:#6d28d9;--ct:#6d28d926" aria-pressed="${S.cat==='All'}" onclick="pickCat('All')" aria-label="All categories, ${src.length} posts"><span class="ce" aria-hidden="true">${FALL}</span><b>All</b><small>${src.length} post${src.length===1?"":"s"}</small></button>${CATS.slice(1).map(c=>{const n=src.filter(j=>j.c===c).length;return `<button class="cat" style="${cTile(c)}" aria-pressed="${S.cat===c}" onclick="toggleCat('${c}')" aria-label="${c}, ${n} posts"><span class="ce" aria-hidden="true">${cIcon(c)}</span><b>${c}</b><small>${n} post${n===1?"":"s"}</small></button>`}).join("")}</div><button class="cnav r" id="cr" onclick="scrollCats(1)" aria-label="Scroll categories right">${CHR}</button></div>
  <p class="cnt" style="margin:-4px 0 12px;min-height:0" id="locnote"><span id="syncchip">${syncChip()}</span></p>
- ${pushBanner()}<div class="row wkrow"><div class="wkh"><h2>Post</h2><span>${String(svcs.length).padStart(2,"0")}</span></div></div>
+ ${pushBanner()}<div class="row wkrow"><div class="wkh"><h2>Posts</h2><span>${String(svcs.length).padStart(2,"0")}</span></div></div>
  <div class="list">${listS(svcs)}</div>`;
  const stl=document.querySelector("#view .status");if(stl)stl.scrollLeft=HS.st;const c=document.getElementById("cats");if(c){c.scrollLeft=HS.cats;const sel=HS.reveal?c.querySelector("[aria-pressed=true]"):null;HS.reveal=0;if(sel){const cr=c.getBoundingClientRect(),sr=sel.getBoundingClientRect();if(sr.left<cr.left)c.scrollLeft+=sr.left-cr.left-8;else if(sr.right>cr.right)c.scrollLeft+=sr.right-cr.right+8}catEdges()}
- if(y0!==null&&Math.abs(scrollY-y0)>2)scrollTo(0,y0)}
+ adShow();if(y0!==null&&Math.abs(scrollY-y0)>2)scrollTo(0,y0)}
 function historyView(){const h=S.hist;
  view.innerHTML=`<button class="btn alt" style="padding:6px 16px;margin-bottom:14px" onclick="go('profile')">‹ Back</button><div class="row"><h2>Booking history</h2><span>${String(h.length).padStart(2,"0")}</span></div>
  <div class="set hgrid">${h.length?h.map(x=>`<div class="hi"><div class="t"><b>${esc(x.t)}</b><span class="pill ${esc(x.s)}">${esc(x.s==="Requested"?"Pending":x.s)}</span></div><small>${esc(x.who)} · ${esc(x.d)}</small><b style="color:var(--plum)">${x.k==="earn"?mEarn():DI.rupee}${esc(x.a)}</b></div>`).join(""):`<div class="empty">No bookings yet. Requests you send will show up here.</div>`}</div>`}
