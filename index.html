@@ -1966,6 +1966,16 @@ body.onb .adwrap,body.out .adwrap,body.adm .adwrap{display:none}
 .cats .cat .ce svg{width:25px!important;height:25px!important}
 .cats .cat:first-child{--c:#8E90E9}
 </style>
+<style>
+.cats{gap:12px!important}
+.cats .cat{width:108px!important;padding:12px 6px 10px!important;border-radius:20px!important}
+.cats .cat .ce{width:68px!important;height:68px!important;border-radius:20px!important;margin-bottom:6px!important;font-size:38px}
+.cats .cat .ce img{width:46px;height:46px;object-fit:contain;display:block}
+.cats .cat b{font-size:13.5px!important}
+.cats .cat small{font-size:11px!important}
+@media (max-width:420px){.cats .cat{width:96px!important}.cats .cat .ce{width:62px!important;height:62px!important}.cats .cat .ce img{width:42px;height:42px}}
+.sttop{margin-top:14px}
+</style>
 </head>
 <body><noscript><div style="padding:20px;font-family:sans-serif"><h1>RoyalCub Jobs</h1><p>RoyalCub Jobs (royalcub.in) is a hyper-local platform that connects clients with service providers. This page lists all data the platform collects, why, and who can see it. Before you message, book or apply, the app asks you to accept this notice.</p><div class="dcrow"><div><b>Phone number</b><span class="dctag">Account</span></div><p>Entered when you create your account and editable in your profile. Used as your account contact number and so our team can reach you about your account or a report. It is not shown on your public profile, posts or cards, and other users only see it if you type it into a message yourself. Visible to platform administrators. Never sold.</p></div><div class="dcrow"><div><b>Location</b><span class="dctag">Account & posts</span></div><p>The town or district you type into your profile, vacancies and services. We do not use GPS and never read your device’s location. It is shown on your profile and posts so people nearby can find you; you can hide your profile in Settings › Privacy.</p></div><div class="dcrow"><div><b>Name, email, age and password</b><span class="dctag">Account</span></div><p>Needed to create and secure your account. Name and designation appear on your posts. Email, age and password are not shown to other users.</p></div><div class="dcrow"><div><b>Photo, posts and reviews</b><span class="dctag">Content you create</span></div><p>Profile photo, vacancies, services, status posts, comments, likes, follows and reviews you choose to add. Public to other users of the platform.</p></div><div class="dcrow"><div><b>Messages, offers and bookings</b><span class="dctag">Connecting with others</span></div><p>Chat messages, price offers and booking requests you send are visible to the person you send them to, and to administrators when a report is made.</p></div><div class="dcrow"><div><b>Provider verification details</b><span class="dctag">Optional</span></div><p>If you apply for the Verified badge: document type, document number, issuing authority, region, expiry date and regional safety check details. Visible to administrators who review them and stored in the shared platform database. A certificate image you attach stays on your own device and is not uploaded.</p></div><div class="dcrow"><div><b>Notifications and device data</b><span class="dctag">Optional</span></div><p>A push-notification token if you allow notifications, and basic app settings saved on your device. Used only to deliver alerts you asked for.</p></div><div class="dcrow"><div><b>Usage analytics</b><span class="dctag">Automatic</span></div><p>A random session ID, the page you are on, the campaign tags (utm source and medium) and referring site from the link you arrived by, and whether you use a phone or a computer. It contains no name, email or phone number and is used only to show our team how many people are using the app right now. Never sold.</p></div><div class="dcrow"><div><b>Support requests</b><span class="dctag">Optional</span></div><p>Anything you write in Help & Support or a report, with your name and email, so we can reply.</p></div><div class="dcrow"><div><b>Google sign-in and advertising</b><span class="dctag">Third parties</span></div><p>If you use Google sign-in we receive your Google name, email and account ID only. The platform shows Google AdSense ads; Google may use cookies or advertising identifiers to show and measure ads, under Google’s own policies and your Google ad settings.</p></div><p class="dcnote"><b>Your choices.</b> You can withdraw data consent at any time in Settings › Data usage consent, and you can delete your account and data in Settings › Delete Permanently. We do not sell personal data. Questions: use Help &amp; Support in the app.</p><p class="dcnote">Version 1.0 · Updated 28 November 2026</p><p>Please enable JavaScript to use the app.</p></div></noscript>
 <div id="splash" role="presentation" aria-hidden="true" onclick="hideSplash()"><div class="sp-in"><div class="sp-ring"></div><div class="sp-logo"><img id="spl" alt=""></div><p class="sp-tag">Hire fast. Work smart.</p><div class="sp-bar"><i></i></div></div></div>
@@ -1985,7 +1995,6 @@ body.onb .adwrap,body.out .adwrap,body.adm .adwrap{display:none}
    <button class="bell" id="bellB" aria-label="Notifications" onclick="go('notifications')"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7zM10 20h4"/></svg><b id="bn">0</b></button>
   </div>
  </header>
- <section class="sttop" id="stTop" aria-label="Status"></section>
  <section class="adwrap" id="adTop" aria-roledescription="carousel" aria-label="Advertisement">
   <div class="adhero"><div class="adtrack" id="adTrack" tabindex="0"></div>
    <button type="button" class="adnav prev" id="adPrev" aria-label="Previous banner" onclick="adStep(-1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 5.3 8 12l6.7 6.7 1.4-1.4L10.8 12l5.3-5.3z"/></svg></button>
@@ -1993,6 +2002,7 @@ body.onb .adwrap,body.out .adwrap,body.adm .adwrap{display:none}
   </div>
   <div class="addots" id="adDots" role="group" aria-label="Choose banner"></div>
  </section>
+ <section class="sttop" id="stTop" aria-label="Status"></section>
  <main class="sheet" id="view"></main>
 </div>
 </div>
@@ -2441,7 +2451,9 @@ const FI={
 };
 const CCOL={Plumbing:"#0EA5E9",Electrical:"#F59E0B",Nursing:"#F43F5E",Gardening:"#22C55E",Cleaning:"#06B6D4",Carpentry:"#B45F2B",Driving:"#4F46E5",Painting:"#F97316",Cooking:"#EF4444",Mechanic:"#0D9488",Workshop:"#7C3AED",Tailoring:"#D946EF",Salon:"#EC4899","Repair Shop":"#2563EB",Laundry:"#818CF8",Printing:"#84CC16",Other:"#8E90E9"};
 const cCol=c=>CCOL[c]||col(String(c));
-const cIcon=c=>FI[c]||FI.tag;
+const CIMG={Plumbing:["1f527","🔧"],Electrical:["1f4a1","💡"],Nursing:["1fa7a","🩺"],Gardening:["1f33f","🌿"],Cleaning:["1f9f9","🧹"],Carpentry:["1fa9a","🪚"],Driving:["1f697","🚗"],Painting:["1f3a8","🎨"],Cooking:["1f373","🍳"],Mechanic:["1f6e0","🛠"],Workshop:["1f3ed","🏭"],Tailoring:["1f9f5","🧵"],Salon:["1f487","💇"],"Repair Shop":["1f528","🔨"],Laundry:["1f455","👕"],Printing:["1f5a8","🖨"],All:["1f5c2","🗂"],tag:["1f3f7","🏷"]};
+const cImg=k=>{const [h,e]=CIMG[k]||CIMG.tag;return `<img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/${h}.png" alt="" width="44" height="44" decoding="async" data-e="${e}" onerror="this.outerHTML=this.dataset.e">`};
+const cIcon=c=>cImg(c);
 /* ---------- Icon set v6: vibrant two-tone category icons + refined navigation icons ---------- */
 const RR=(x,y,w,h,r)=>`M${x+r} ${y}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1-${r} ${r}h-${w-2*r}a${r} ${r} 0 0 1-${r}-${r}v-${h-2*r}a${r} ${r} 0 0 1 ${r}-${r}z`;
 const CC=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0-${2*r} 0z`;
@@ -2792,7 +2804,7 @@ let adm={tab:"live",q:"",tix:null,f:"all",lq:""};
 const openTix=()=>S.tix.filter(x=>x.status!=="resolved").length;
 const fmtD=t=>t?new Date(t).toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"—";
 const stU=u=>`<span class="pill ${u.status==="active"?"Completed":u.status==="blocked"?"Requested":"Cancelled"}">${u.status[0].toUpperCase()+u.status.slice(1)}</span>`;
-function admin(){const tabs=[["live","Live"],["overview","Overview"],["users","Users"],["tickets","Help & reports"],["verify","Verification"],["log","Activity"]];
+function admin(){try{purgeDemo()}catch(e){}const tabs=[["live","Live"],["overview","Overview"],["users","Users"],["tickets","Help & reports"],["verify","Verification"],["log","Activity"]];
  view.innerHTML=`<div class="row"><h2 style="display:flex;align-items:center;gap:10px"><img class="ai" src="${LG.i}" alt="">Admin portal</h2><button class="btn alt" style="padding:6px 16px" onclick="adminOut()">Log out</button></div>
  <div class="seg" style="margin-bottom:16px;overflow-x:auto" role="tablist">${tabs.map(([k,l])=>`<button aria-pressed="${adm.tab===k}" onclick="adm.tab='${k}';adm.tix=null;admin()">${l}${k==="tickets"&&openTix()?` <small>(${openTix()})</small>`:""}</button>`).join("")}</div>
  <div id="adm">${({live:admLive,overview:admOverview,users:admUsers,tickets:admTickets,log:admLog,verify:admVerify})[adm.tab]()}</div>`}
@@ -3162,7 +3174,7 @@ function home(){
  <div id="sres" class="sdd ${sOpen&&searchModel()?"open":""}" aria-live="polite">${sOpen&&searchModel()?results():""}</div>
 </div>
  <div class="row"><h2>Category</h2><span>${String(CATS.length-1).padStart(2,"0")}</span></div>
- <div class="catwrap"><button class="cnav l" id="cl" onclick="scrollCats(-1)" aria-label="Scroll categories left" disabled>${CHL}</button><div class="cats" id="cats" role="group" aria-label="Filter posts by category" onscroll="catEdges()"><button class="cat" style="--c:#6d28d9;--ct:#6d28d926" aria-pressed="${S.cat==='All'}" onclick="pickCat('All')" aria-label="All categories, ${src.length} posts"><span class="ce" aria-hidden="true">${FALL}</span><b>All</b><small>${src.length} post${src.length===1?"":"s"}</small></button>${CATS.slice(1).map(c=>{const n=src.filter(j=>j.c===c).length;return `<button class="cat" style="${cTile(c)}" aria-pressed="${S.cat===c}" onclick="toggleCat('${c}')" aria-label="${c}, ${n} posts"><span class="ce" aria-hidden="true">${cIcon(c)}</span><b>${c}</b><small>${n} post${n===1?"":"s"}</small></button>`}).join("")}</div><button class="cnav r" id="cr" onclick="scrollCats(1)" aria-label="Scroll categories right">${CHR}</button></div>
+ <div class="catwrap"><button class="cnav l" id="cl" onclick="scrollCats(-1)" aria-label="Scroll categories left" disabled>${CHL}</button><div class="cats" id="cats" role="group" aria-label="Filter posts by category" onscroll="catEdges()"><button class="cat" style="--c:#6d28d9;--ct:#6d28d926" aria-pressed="${S.cat==='All'}" onclick="pickCat('All')" aria-label="All categories, ${src.length} posts"><span class="ce" aria-hidden="true">${cImg("All")}</span><b>All</b><small>${src.length} post${src.length===1?"":"s"}</small></button>${CATS.slice(1).map(c=>{const n=src.filter(j=>j.c===c).length;return `<button class="cat" style="${cTile(c)}" aria-pressed="${S.cat===c}" onclick="toggleCat('${c}')" aria-label="${c}, ${n} posts"><span class="ce" aria-hidden="true">${cIcon(c)}</span><b>${c}</b><small>${n} post${n===1?"":"s"}</small></button>`}).join("")}</div><button class="cnav r" id="cr" onclick="scrollCats(1)" aria-label="Scroll categories right">${CHR}</button></div>
  <p class="cnt" style="margin:-4px 0 12px;min-height:0" id="locnote"><span id="syncchip">${syncChip()}</span></p>
  ${pushBanner()}<div class="row wkrow"><div class="wkh"><h2>Posts</h2><span>${String(svcs.length).padStart(2,"0")}</span></div></div>
  <div class="list">${listS(svcs)}</div>`;
