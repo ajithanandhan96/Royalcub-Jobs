@@ -1870,40 +1870,99 @@ body:not(.out,.onb,.adm,.tncv,.tnc2) .sheet,body:not(.out,.onb,.adm,.tncv,.tnc2)
 .side button[aria-current=page]{color:#fff;background:rgba(255,255,255,.24)}
 .sidepro{background:rgba(255,255,255,.22);color:#fff}
 
-/* ---- ad section: grey zone between the header and the white sheet ---- */
-.adwrap{display:none;margin:16px var(--sidepad,16px) 0}
+/* ===== v6: containment, header buttons, status area, ad carousel, nav + category icons ===== */
+:root{--sidepad:max(22px,calc((100vw - 1120px)/2))}
+@media (min-width:700px){:root{--sidepad:max(36px,calc((100vw - 1120px)/2))}}
+.top{padding-left:var(--sidepad);padding-right:var(--sidepad)}
+.sheet{padding-bottom:120px}
+@media (min-width:960px){.sheet{padding-bottom:40px}}
+
+/* chat + notification buttons share the hamburger button's look */
+.top .bell,.top .bell.chatb{background:var(--plum);color:#fff;border:0;border-radius:14px;width:48px;height:48px;box-shadow:none;position:relative}
+.top .bell svg{width:24px;height:24px}
+.top .bell b{top:-6px;right:-6px;box-shadow:0 0 0 2px var(--bg)}
+
+/* status area: top of the page, on the grey background */
+.sttop{display:none;margin:16px var(--sidepad,22px) 0}
+body.hv .sttop{display:block}
+body.onb .sttop,body.out .sttop,body.adm .sttop{display:none}
+.sttop .row{margin-bottom:8px}
+.stx-row{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;padding:4px 4px 6px;margin:0 -4px;scrollbar-width:none;overscroll-behavior-x:contain}
+.stx-row::-webkit-scrollbar{display:none}
+.stx{flex:none;width:68px;position:relative;text-align:center}
+.stx-b{display:block;margin:0 auto;border-radius:50%;padding:0;background:none;border:0}
+.stx-b:focus-visible,.stx-plus:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.stx-r{display:block;width:64px;height:64px;padding:3px;border-radius:50%;box-sizing:border-box}
+.stx-r.on{background:conic-gradient(from 210deg,#FEB404,#FF3D81,#8B11CD,#6B21FD,#354ADA,#FEB404)}
+.stx-r.seen{background:#D3D3E2}
+.stx-r.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.stx-a{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid var(--page);box-sizing:border-box;color:#fff;font-weight:700;font-size:16px;overflow:hidden}
+.stx b{display:block;margin-top:6px;font-size:12px;font-weight:600;color:#585858;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root[data-theme="dark"] .stx b{color:var(--mute)}
+.stx-plus{position:absolute;right:1px;top:42px;width:22px;height:22px;border-radius:50%;background:var(--plum);color:#fff;border:2px solid var(--page);display:grid;place-items:center;padding:0}
+.stx-plus svg{width:12px;height:12px;fill:currentColor}
+.stx-hint{align-self:center;margin:0 0 14px 4px;font-size:12px;color:var(--mute);white-space:nowrap}
+@media (min-width:960px){.stx{width:80px}.stx-r{width:72px;height:72px}.stx-plus{top:48px}.stx b{font-size:13px}}
+
+/* ad carousel: no text label; web = two banners side by side, mobile = one centred banner; swipe / arrows / dots */
+.adwrap{display:none;margin:16px var(--sidepad,22px) 0;--adgap:14px}
 body.hv .adwrap{display:block}
 body.onb .adwrap,body.out .adwrap,body.adm .adwrap{display:none}
-.adcap{margin:0 6px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cnt)}
 .adhero{position:relative}
+.adtrack{display:flex;align-items:stretch;gap:var(--adgap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border-radius:32px;outline-offset:3px}
+.adtrack::-webkit-scrollbar{display:none}
+.adslide{position:relative;flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;container-type:inline-size}
+@media (min-width:960px){.adslide{flex-basis:calc((100% - var(--adgap))/2);scroll-snap-align:start}.adwrap{margin-top:18px}}
 .adreal{position:absolute;left:0;top:0;width:100%;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
-.adhero:has(ins.adsbygoogle[data-ad-status="filled"]) .adreal{position:static;height:auto;overflow:hidden;visibility:visible;pointer-events:auto;border-radius:24px;background:var(--bg)}
-.adhero:has(ins.adsbygoogle[data-ad-status="filled"]) .adhouse{display:none}
-.adhouse{position:relative;overflow:hidden;isolation:isolate;border-radius:32px;background:#6B21FD;color:#fff;display:grid;grid-template-columns:40% minmax(0,1fr);min-height:clamp(172px,46vw,200px)}
-.adhouse::before{content:"";position:absolute;z-index:-1;left:-6%;top:-58%;height:160%;aspect-ratio:1;border-radius:50%;background:#8B11CD}
-.adhouse::after{content:"";position:absolute;z-index:-1;left:15%;bottom:-82%;height:128%;aspect-ratio:1;border-radius:50%;background:#354ADA}
+.adslide:has(ins.adsbygoogle[data-ad-status="filled"]) .adreal{position:static;height:auto;visibility:visible;pointer-events:auto;border-radius:24px;background:var(--bg)}
+.adslide:has(ins.adsbygoogle[data-ad-status="filled"]) .adhouse{display:none}
+.adhouse{position:relative;overflow:hidden;isolation:isolate;height:100%;border-radius:32px;background:var(--b,#6B21FD);color:#fff;display:grid;grid-template-columns:40% minmax(0,1fr);min-height:clamp(172px,50cqw,232px)}
+.adhouse::before{content:"";position:absolute;z-index:-1;left:-6%;top:-58%;height:160%;aspect-ratio:1;border-radius:50%;background:var(--c1,#8B11CD)}
+.adhouse::after{content:"";position:absolute;z-index:-1;left:15%;bottom:-82%;height:128%;aspect-ratio:1;border-radius:50%;background:var(--c2,#354ADA)}
 .adh-ill{position:absolute;left:0;bottom:0;width:40%;height:100%;display:flex;align-items:flex-end;justify-content:center;padding-left:6px;overflow:hidden}
 .adh-ill svg,.adh-ill img{display:block;height:92%;width:auto;max-width:100%;object-fit:contain}
+.adh-ico{align-self:center;display:grid;place-items:center;width:78%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;margin:0 0 6%}
+.adh-ico svg{width:58%;height:58%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.28))}
 .adh-body{grid-column:2;display:grid;align-content:center;gap:4px;min-width:0;padding:16px 18px 14px 4px}
-.adh-t{margin:0;font-size:clamp(18px,5.4vw,36px);line-height:1.12;font-weight:800;letter-spacing:-.01em}
-.adh-s{margin:0;font-size:clamp(11px,3vw,17px);opacity:.9;line-height:1.3}
+.adh-t{margin:0;font-size:clamp(17px,6.2cqw,34px);line-height:1.12;font-weight:800;letter-spacing:-.01em}
+.adh-s{margin:0;font-size:clamp(11px,3.2cqw,16px);opacity:.9;line-height:1.3}
 .adh-row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:6px}
 .adh-o b,.adh-st b{display:block;line-height:1.1;font-weight:800}
-.adh-o b{color:#FEB404;font-size:clamp(16px,4.6vw,30px)}
-.adh-st b{font-size:clamp(15px,4.2vw,28px)}
-.adh-o small,.adh-st small{display:block;font-size:clamp(10px,2.7vw,14px);font-weight:600;line-height:1.25}
+.adh-o b{color:#FEB404;font-size:clamp(15px,5.2cqw,28px)}
+.adh-st b{font-size:clamp(14px,4.6cqw,26px)}
+.adh-o small,.adh-st small{display:block;font-size:clamp(10px,2.8cqw,13px);font-weight:600;line-height:1.25}
 .adh-st{text-align:right}.adh-st small{opacity:.88}
-.adh-cta{justify-self:end;margin-top:8px;background:#FEB404;color:#fff;border-radius:12px;padding:9px 22px;font-weight:700;font-size:clamp(12px,3.4vw,18px);min-height:40px}
+.adh-cta{justify-self:end;margin-top:8px;background:#FEB404;color:#fff;border-radius:12px;padding:9px 22px;font-weight:700;font-size:clamp(12px,3.6cqw,17px);min-height:40px}
 .adh-cta:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.adnav{position:absolute;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;background:var(--bg);color:var(--plum);border:0;box-shadow:0 6px 18px rgba(40,40,100,.22);display:none;place-items:center;padding:0;z-index:3;transition:opacity .2s}
+.adnav svg{width:22px;height:22px;fill:currentColor}
+.adnav.prev{left:-14px}.adnav.next{right:-14px}
+.adnav:disabled{opacity:0;pointer-events:none}
+@media (hover:hover) and (pointer:fine){.adnav{display:grid;opacity:0}.adwrap:hover .adnav,.adwrap:focus-within .adnav{opacity:1}.adwrap:hover .adnav:disabled,.adwrap:focus-within .adnav:disabled{opacity:0}}
+.addots{display:flex;justify-content:center;gap:6px;margin-top:10px;min-height:8px}
+.addots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#CDCDDF;transition:width .25s,background .25s;position:relative}
+.addots button::before{content:"";position:absolute;inset:-8px -3px}
+.addots button.on{width:22px;background:var(--plum)}
+:root[data-theme="dark"] .addots button{background:#4a4660}
+:root[data-theme="dark"] .addots button.on{background:var(--plum)}
 .feedad{border-radius:22px}
-@media (min-width:960px){
- .adwrap{margin-top:18px}
- .sheet{padding-bottom:40px}
- .adhouse{grid-template-columns:34% minmax(0,1fr);min-height:clamp(220px,19vw,280px)}
- .adh-ill{width:34%}
- .adh-body{padding:22px 32px 20px 8px;gap:8px;max-width:760px}
- .adh-cta{padding:12px 34px}
-}
+
+/* mobile navigation: refined two-tone icons in white, active tab in a soft pill */
+.nav button{color:rgba(255,255,255,.78)}
+:root[data-theme="dark"] .nav button{color:rgba(255,255,255,.7)}
+.nav button[aria-current=page],:root[data-theme="dark"] .nav button[aria-current=page]{color:#fff}
+.nav svg{width:25px;height:25px}
+.nav button i{width:56px;height:34px;border-radius:17px}
+.nav button[aria-current=page] i{background:rgba(255,255,255,.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.nav button[aria-current=page] svg g{opacity:.6}
+.side button{color:rgba(255,255,255,.82)}
+:root[data-theme="dark"] .side button{color:rgba(255,255,255,.72)}
+.side button[aria-current=page]{color:#fff}
+
+/* category icons: vibrant gradient tiles, white two-tone glyphs */
+.cats .cat .ce{width:42px!important;height:42px!important;border-radius:14px!important;margin-bottom:4px!important;background:linear-gradient(145deg,color-mix(in srgb,var(--c,var(--plum)) 62%,#fff),var(--c,var(--plum)))!important;color:#fff!important;box-shadow:0 8px 14px -8px var(--c,var(--plum))!important}
+.cats .cat .ce svg{width:25px!important;height:25px!important}
+.cats .cat:first-child{--c:#8E90E9}
 </style>
 </head>
 <body><noscript><div style="padding:20px;font-family:sans-serif"><h1>RoyalCub Jobs</h1><p>RoyalCub Jobs (royalcub.in) is a hyper-local platform that connects clients with service providers. This page lists all data the platform collects, why, and who can see it. Before you message, book or apply, the app asks you to accept this notice.</p><div class="dcrow"><div><b>Phone number</b><span class="dctag">Account</span></div><p>Entered when you create your account and editable in your profile. Used as your account contact number and so our team can reach you about your account or a report. It is not shown on your public profile, posts or cards, and other users only see it if you type it into a message yourself. Visible to platform administrators. Never sold.</p></div><div class="dcrow"><div><b>Location</b><span class="dctag">Account & posts</span></div><p>The town or district you type into your profile, vacancies and services. We do not use GPS and never read your device’s location. It is shown on your profile and posts so people nearby can find you; you can hide your profile in Settings › Privacy.</p></div><div class="dcrow"><div><b>Name, email, age and password</b><span class="dctag">Account</span></div><p>Needed to create and secure your account. Name and designation appear on your posts. Email, age and password are not shown to other users.</p></div><div class="dcrow"><div><b>Photo, posts and reviews</b><span class="dctag">Content you create</span></div><p>Profile photo, vacancies, services, status posts, comments, likes, follows and reviews you choose to add. Public to other users of the platform.</p></div><div class="dcrow"><div><b>Messages, offers and bookings</b><span class="dctag">Connecting with others</span></div><p>Chat messages, price offers and booking requests you send are visible to the person you send them to, and to administrators when a report is made.</p></div><div class="dcrow"><div><b>Provider verification details</b><span class="dctag">Optional</span></div><p>If you apply for the Verified badge: document type, document number, issuing authority, region, expiry date and regional safety check details. Visible to administrators who review them and stored in the shared platform database. A certificate image you attach stays on your own device and is not uploaded.</p></div><div class="dcrow"><div><b>Notifications and device data</b><span class="dctag">Optional</span></div><p>A push-notification token if you allow notifications, and basic app settings saved on your device. Used only to deliver alerts you asked for.</p></div><div class="dcrow"><div><b>Support requests</b><span class="dctag">Optional</span></div><p>Anything you write in Help & Support or a report, with your name and email, so we can reply.</p></div><div class="dcrow"><div><b>Google sign-in and advertising</b><span class="dctag">Third parties</span></div><p>If you use Google sign-in we receive your Google name, email and account ID only. The platform shows Google AdSense ads; Google may use cookies or advertising identifiers to show and measure ads, under Google’s own policies and your Google ad settings.</p></div><p class="dcnote"><b>Your choices.</b> You can withdraw data consent at any time in Settings › Data usage consent, and you can delete your account and data in Settings › Delete Permanently. We do not sell personal data. Questions: use Help &amp; Support in the app.</p><p class="dcnote">Version 1.0 · Updated 28 November 2026</p><p>Please enable JavaScript to use the app.</p></div></noscript>
@@ -1924,9 +1983,13 @@ body.onb .adwrap,body.out .adwrap,body.adm .adwrap{display:none}
    <button class="bell" id="bellB" aria-label="Notifications" onclick="go('notifications')"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7zM10 20h4"/></svg><b id="bn">0</b></button>
   </div>
  </header>
- <section class="adwrap" id="adTop" aria-label="Advertisement">
-  <p class="adcap">Advertisement</p>
-  <div class="adhero"><div class="adhouse" id="adHouse"></div><div class="adreal" id="adReal"></div></div>
+ <section class="sttop" id="stTop" aria-label="Status"></section>
+ <section class="adwrap" id="adTop" aria-roledescription="carousel" aria-label="Advertisement">
+  <div class="adhero"><div class="adtrack" id="adTrack" tabindex="0"></div>
+   <button type="button" class="adnav prev" id="adPrev" aria-label="Previous banner" onclick="adStep(-1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 5.3 8 12l6.7 6.7 1.4-1.4L10.8 12l5.3-5.3z"/></svg></button>
+   <button type="button" class="adnav next" id="adNext" aria-label="Next banner" onclick="adStep(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 5.3 8 6.7l5.3 5.3L8 17.3l1.3 1.4L16 12z"/></svg></button>
+  </div>
+  <div class="addots" id="adDots" role="group" aria-label="Choose banner"></div>
  </section>
  <main class="sheet" id="view"></main>
 </div>
@@ -2374,10 +2437,41 @@ const FI={
  Other:FS(FP("M4.5 3.5h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM14.5 3.5h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM4.5 13.5h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z")+FP("M16.2 13.5h1.6v2.7h2.7v1.6h-2.7v2.7h-1.6v-2.7h-2.7v-1.6h2.7z")),
  tag:FS(FP("M3 4.7A1.7 1.7 0 0 1 4.7 3h6.2a2 2 0 0 1 1.4.6l8.1 8.1a2 2 0 0 1 0 2.8l-6.2 6.2a2 2 0 0 1-2.8 0L3.6 12.2a2 2 0 0 1-.6-1.4zM7.8 6.3a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z"))
 };
-const CCOL={Plumbing:"#0b84d6",Electrical:"#e59a00",Nursing:"#e5395a",Gardening:"#2e9e5b",Cleaning:"#12a6b8",Carpentry:"#a8663a",Driving:"#5c6bc0",Painting:"#e0662c",Cooking:"#d9423b",Mechanic:"#607d8b",Workshop:"#7b57c9",Tailoring:"#c2379a",Salon:"#e0559c","Repair Shop":"#2a8fb8",Laundry:"#7c8cff",Printing:"#43a047",Other:"#8a0d5f"};
+const CCOL={Plumbing:"#0EA5E9",Electrical:"#F59E0B",Nursing:"#F43F5E",Gardening:"#22C55E",Cleaning:"#06B6D4",Carpentry:"#B45F2B",Driving:"#4F46E5",Painting:"#F97316",Cooking:"#EF4444",Mechanic:"#0D9488",Workshop:"#7C3AED",Tailoring:"#D946EF",Salon:"#EC4899","Repair Shop":"#2563EB",Laundry:"#818CF8",Printing:"#84CC16",Other:"#8E90E9"};
 const cCol=c=>CCOL[c]||col(String(c));
 const cIcon=c=>FI[c]||FI.tag;
-const FALL=FS(FP("M4.5 3.5h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM14.5 3.5h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM4.5 13.5h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM14.5 13.5h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z"));
+/* ---------- Icon set v6: vibrant two-tone category icons + refined navigation icons ---------- */
+const RR=(x,y,w,h,r)=>`M${x+r} ${y}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1-${r} ${r}h-${w-2*r}a${r} ${r} 0 0 1-${r}-${r}v-${h-2*r}a${r} ${r} 0 0 1 ${r}-${r}z`;
+const CC=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0-${2*r} 0z`;
+const I2=(m,b)=>FS(FP(m),b?FP(b):"");
+Object.assign(FI,{
+ Plumbing:I2(RR(7.5,2.6,9,2.6,1.3)+RR(10.7,4.8,2.6,3.4,0)+"M3 10.2A1.4 1.4 0 0 1 4.4 8.8h8.2A5.4 5.4 0 0 1 18 14.2V17h-3.4v-2.8a2 2 0 0 0-2-2H6.4v1.2H3z","M16.3 18.6c1.3 1.7 1.9 2.6 1.9 3.4a1.9 1.9 0 0 1-3.8 0c0-.8.6-1.7 1.9-3.4z"),
+ Electrical:I2("M13.4 2.2 5.1 13.1h5.2L9.2 21.8l9.7-12.2h-5.4z",CC(12,12,10.4)),
+ Nursing:I2("M12 20.6s-8.4-4.9-8.4-10.8A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 8.4 2.4c0 5.9-8.4 10.8-8.4 10.8zM11 9.8h2v2.3h2.3v2H13v2.3h-2v-2.3H8.7v-2H11z",CC(19,5.2,2.8)),
+ Gardening:I2(RR(11,10.5,2,10.5,1)+"M11.6 12.6C11.6 8.2 8.4 5.4 3.8 5.6c-.1 4.6 2.9 7.4 7.8 7z","M12.6 14.2c0-3.8 2.5-6.8 8-6.8.2 4.1-2.7 7.1-8 6.8z"),
+ Cleaning:I2("M9.6 3.2l1.9 5.4 5.4 1.9-5.4 1.9-1.9 5.4-1.9-5.4-5.4-1.9 5.4-1.9z","M18 12.6l1.1 3 3 1.1-3 1.1-1.1 3-1.1-3-3-1.1 3-1.1z"+CC(18.8,5,2)),
+ Carpentry:I2("M12.8 2.9l8.1 8.1a1.2 1.2 0 0 1 0 1.7l-1.9 1.9a1.2 1.2 0 0 1-1.7 0L9.2 6.5a1.2 1.2 0 0 1 0-1.7l1.9-1.9a1.2 1.2 0 0 1 1.7 0z","M10.3 9.3L3.6 16a1.7 1.7 0 0 0 0 2.4l2 2a1.7 1.7 0 0 0 2.4 0l6.7-6.7z"),
+ Driving:I2("M5 10.2L6.3 6.6A2.6 2.6 0 0 1 8.8 4.9h6.4a2.6 2.6 0 0 1 2.5 1.7L19 10.2a2.3 2.3 0 0 1 2 2.3V17a1.2 1.2 0 0 1-1.2 1.2H19v1.2a1 1 0 0 1-1 1h-1.3a1 1 0 0 1-1-1v-1.2H8.3v1.2a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-1.2H4.2A1.2 1.2 0 0 1 3 17v-4.5a2.3 2.3 0 0 1 2-2.3zM8.1 10.2h7.8l-.8-2.3a1 1 0 0 0-1-.7H9.9a1 1 0 0 0-1 .7z"+CC(7.2,14.3,1.35)+CC(16.8,14.3,1.35)),
+ Painting:I2(RR(3.5,3.5,14,6,2),"M17.5 6.2h1.6A1.4 1.4 0 0 1 20.5 7.6v3.2a1.4 1.4 0 0 1-1.4 1.4H12.9v2h-2v-4h8.2V8.2h-1.6z"+RR(10.9,14,2,6.8,1)),
+ Cooking:I2("M7.2 13.8A3.9 3.9 0 0 1 6.6 6.2a4.8 4.8 0 0 1 10.8 0 3.9 3.9 0 0 1-.6 7.6z","M7 15.4h10v4.3a1.2 1.2 0 0 1-1.2 1.2H8.2A1.2 1.2 0 0 1 7 19.7z"),
+ Mechanic:I2("M20.7 6.2a5.3 5.3 0 0 1-6.7 6.2L7.5 18.9a2.05 2.05 0 0 1-2.9-2.9l6.5-6.5a5.3 5.3 0 0 1 6.2-6.7l-3 3 .5 2.4 2.4.5z"),
+ Workshop:I2("M3.2 20.4V9.8l5.9 3.3V9.8l5.9 3.3V5.4a1 1 0 0 1 1-1h2.6a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4.2a1 1 0 0 1-1-1zM6.8 16h2.6v2.6H6.8zM11.4 16H14v2.6h-2.6zM16 16h2.6v2.6H16z",CC(6.2,5.6,1.7)+CC(9.8,3.8,1.2)),
+ Tailoring:I2("M7.4 3.6h9.2a1 1 0 0 1 0 2.2H7.4a1 1 0 0 1 0-2.2zM7.4 18.2h9.2a1 1 0 0 1 0 2.2H7.4a1 1 0 0 1 0-2.2zM15.4 11.4c2.1.3 3.9 1.5 4.5 3.7l-1.9.5c-.4-1.3-1.3-2-2.6-2.2z",RR(8.6,5.8,6.8,12.4,0)),
+ Salon:I2("M8.2 8.4l12.6 9.4-1.3 1.7L6.9 10.1zM8.2 15.6L20.8 6.2l-1.3-1.7L6.9 13.9z",CC(6.4,6.4,3.3)+CC(6.4,6.4,1.5)+CC(6.4,17.6,3.3)+CC(6.4,17.6,1.5)),
+ "Repair Shop":I2(RR(6.5,2.6,11,18.8,2.6)+RR(8.3,5,7.4,12.2,1.2)+CC(12,19.1,.8),CC(17.6,17.6,5)),
+ Laundry:I2(RR(4,2.6,16,18.8,2.8)+CC(12,13.6,5.2)+CC(12,13.6,3.4)+CC(7.5,5.9,.95)+CC(10.3,5.9,.95),"M4 8.4h16"),
+ Printing:I2("M5.4 8.4h13.2A2.4 2.4 0 0 1 21 10.8v5.4a1.4 1.4 0 0 1-1.4 1.4h-2.1V14H6.5v3.6H4.4A1.4 1.4 0 0 1 3 16.2v-5.4a2.4 2.4 0 0 1 2.4-2.4z"+RR(7.4,15.4,9.2,5.8,1)+"M9.4 17.6h5.2v1.2H9.4z",RR(7.2,2.8,9.6,5,1.2))
+});
+const NI={
+ home:I2("M5.2 12.7h13.6v7a1.8 1.8 0 0 1-1.8 1.8H7a1.8 1.8 0 0 1-1.8-1.8zM10 21.5v-4a2 2 0 0 1 4 0v4z","M12 2.6L2.4 11a1 1 0 0 0 .7 1.7h17.8a1 1 0 0 0 .7-1.7z"),
+ add:I2("M11 7.2h2v3.8h3.8v2H13v3.8h-2V13H7.2v-2H11z",RR(3,3,18,18,5.5)),
+ board:I2(RR(7,7.4,10,2,1)+RR(7,11,10,2,1)+RR(7,14.6,6,2,1),RR(3,3,18,18,4.8)),
+ chat:I2(CC(8,10,1.5)+CC(12,10,1.5)+CC(16,10,1.5),"M5.5 3h13A3.5 3.5 0 0 1 22 6.5v7a3.5 3.5 0 0 1-3.5 3.5H13l-4.2 3.8a.7.7 0 0 1-1.2-.5V17H5.5A3.5 3.5 0 0 1 2 13.5v-7A3.5 3.5 0 0 1 5.5 3z"),
+ person:I2(CC(12,7.6,4.4),"M4 20.4c0-3.7 3.6-6 8-6s8 2.3 8 6a1.2 1.2 0 0 1-1.2 1.2H5.2A1.2 1.2 0 0 1 4 20.4z")
+};
+const FALL_V6=I2(RR(3.5,3.5,7.5,7.5,2.4)+RR(13,13,7.5,7.5,2.4),RR(13,3.5,7.5,7.5,2.4)+RR(3.5,13,7.5,7.5,2.4));
+
+const FALL=FALL_V6;
 const cTile=c=>`--c:${cCol(c)};--ct:${cCol(c)}26`;
 /* field-specific meta icons: every field (Plumbing, Electrical, ...) gets its own price, date and clock symbol */
 const fIn=c=>cIcon(c).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");
@@ -2452,7 +2546,7 @@ function tncCard(gate){const u=meU(),at=u&&u.tnc&&u.tnc.at,ad=at?new Date(at).to
  <div class="tcft"><button class="btn" type="button" onclick="go('home')">Back to Home</button></div>`}
 function terms(){const u=meU();if(u&&(!u.tnc||!u.tnc.at))u.tnc={v:TNC_V,at:Date.now()};view.innerHTML=tncCard(false)}
 
-const NAV=[["home",FI.home,"Home"],["add",FI.add,"Add Post"],["board",FI.board,"Feed"],["chat",FI.chat,"Chat"],["profile",FI.person,"Profile"]];
+const NAV=[["home",NI.home,"Home"],["add",NI.add,"Add Post"],["board",NI.board,"Feed"],["chat",NI.chat,"Chat"],["profile",NI.person,"Profile"]];
 function nav(){const h=NAV.map(([k,i,l])=>`<button ${(S.view===k||(S.view==="svc"&&k==="home")||((S.view==="post"||S.view==="likes")&&k==="board"))?'aria-current="page"':''} onclick="${k==='profile'?'editP=false;':''}go('${k}')"><i aria-hidden="true">${i}</i>${l}${k==="chat"&&unread()?`<span class="dot" aria-hidden="true">${unread()>99?"99+":unread()}</span>`:""}</button>`).join("");
  botNav.innerHTML=h;sideNav.innerHTML=(S.out?"":`<button class="sidepro" onclick="editP=false;go('profile')" aria-label="My profile"><div class="av" style="${abg(S.name)}">${ait(S.name)}</div><span style="min-width:0"><b>${esc(S.name)}</b><small>View profile</small></span></button>`)+h;updateBack();{const tn=unread()+unreadN();document.title=(tn?"("+(tn>99?"99+":tn)+") ":"")+BASE_T}const un=unreadN();bn.textContent=un>9?"9+":un;bn.style.visibility=un?"visible":"hidden";const uc=unread(),cb=document.getElementById("cn");cb.textContent=uc>9?"9+":uc;cb.style.visibility=uc?"visible":"hidden";document.getElementById("chatB").setAttribute("aria-label",uc?"Chat, "+uc+" unread":"Chat");document.getElementById("bellB").setAttribute("aria-label",un?"Notifications, "+un+" unread":"Notifications")}
 const BASE_T=document.title;
@@ -2992,21 +3086,56 @@ function pickCat(c){S.cat=c;HS.reveal=1;S.q="";S.qloc="";sOpen=false;sMore=false
 const CHL=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>`,CHR=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>`;
 function scrollCats(d){const c=document.getElementById("cats");if(c)c.scrollBy({left:d*c.clientWidth*.8,behavior:"smooth"})}
 function catEdges(){const c=document.getElementById("cats"),l=document.getElementById("cl"),r=document.getElementById("cr");if(!c||!l||!r)return;l.disabled=c.scrollLeft<4;r.disabled=c.scrollLeft+c.clientWidth>=c.scrollWidth-4}
-/* ---------- Ad section (Home) ----------
-   Sits above the content on phone and desktop. It is a real Google AdSense unit (same publisher as the Feed banner). The <ins> is created
-   once and left in place, so re-rendering the app never requests another ad. Until an ad is filled (or if ads are blocked / offline) the
-   space shows the house promo below, so the layout never jumps or shows a hole. Customise via window.RC_CONFIG.houseAd / adSlotHome. */
+/* ---------- Status area (Home, top of the page) ----------
+   You + the people you follow. A colourful ring means that person has an active status you have not opened yet; a grey ring means you have seen it;
+   no ring means no active status (tap opens their profile). */
+function statusTop(){const box=document.getElementById("stTop");if(!box||S.out||!S.name)return;
+ const me=S.name,mine=S.stories.filter(x=>x.by===me).length>0;
+ const fol=folOf(me).filter(n=>n!==me&&S.users.some(u=>u.name===n)&&live(n));
+ const info=n=>{const l=S.stories.filter(x=>x.by===n);return{n,has:l.length>0,seen:l.length>0&&l.every(x=>x.v.includes(me))}};
+ const others=fol.map(info).sort((p,q)=>(q.has-p.has)||(p.seen-q.seen));
+ const old=box.querySelector(".stx-row"),x0=old?old.scrollLeft:0,act=others.filter(o=>o.has).length;
+ const ring=(n,k)=>`<span class="stx-r ${k}"><span class="stx-a" style="${abg(n)}">${ait(n)}</span></span>`;
+ box.innerHTML=`<div class="row"><h2>Status</h2><span>${String(act).padStart(2,"0")}</span></div><div class="stx-row">`
+  +`<div class="stx me"><button type="button" class="stx-b" data-n="${esc(me)}" onclick="${mine?"openStory(this.dataset.n)":"openAdd()"}" aria-label="${mine?"View your status":"Add a status"}">${ring(me,mine?"on":"off")}</button><button type="button" class="stx-plus" onclick="openAdd()" aria-label="Add status post">${DI.plus}</button><b>You</b></div>`
+  +others.map(o=>`<div class="stx"><button type="button" class="stx-b" data-n="${esc(o.n)}" onclick="${o.has?"openStory":"openProfile"}(this.dataset.n)" aria-label="${o.has?"View status of "+esc(o.n):"View profile of "+esc(o.n)}">${ring(o.n,o.has?(o.seen?"seen":"on"):"off")}</button><b>${esc(o.n.split(" ")[0])}</b></div>`).join("")
+  +(others.length?"":`<p class="stx-hint">Follow people to see their status here</p>`)+`</div>`;
+ const r=box.querySelector(".stx-row");if(r&&x0)r.scrollLeft=x0}
+
+/* ---------- Ad carousel (Home) ----------
+   Web: two banners side by side. Mobile: one centred banner. Both swipe horizontally (touch, trackpad, arrows, dots, arrow keys).
+   Slide 1 also hosts a real Google AdSense unit (your publisher ID); the <ins> is created once and never re-requested on re-render.
+   Until it fills (or if ads are blocked / offline) slide 1 shows its house promo, so there is never an empty hole.
+   Customise with window.RC_CONFIG.houseAds = [{title,sub,offer,offerSub,stat,statSub,cta,cat,img,c:[base,circle1,circle2]}, ...] and adSlotHome. */
 const AD_CLIENT="ca-pub-9481705889151315",AD_SLOT_HOME=String((CFG&&CFG.adSlotHome)||"3097990831");
-const HOUSE_AD=Object.assign({title:"Care Taker Nurse",sub:"Working in a multi-specialty hospital",offer:"30% Off",offerSub:"For your booking",stat:"5 Years",statSub:"of hospital experience",cta:"Book Now",cat:"Nursing",img:""},(CFG&&CFG.houseAd)||{});
+const ADV=[
+ {title:"Care Taker Nurse",sub:"Working in a multi-specialty hospital",offer:"30% Off",offerSub:"For your booking",stat:"5 Years",statSub:"of hospital experience",cta:"Book Now",cat:"Nursing",c:["#6B21FD","#8B11CD","#354ADA"]},
+ {title:"Skilled Electricians",sub:"Wiring, fittings and quick repairs at home",offer:"Book Today",offerSub:"Pick a time that suits you",stat:"Near You",statSub:"local professionals",cta:"Book Now",cat:"Electrical",c:["#354ADA","#6B21FD","#8B11CD"]},
+ {title:"Home Cleaning",sub:"Spotless rooms, kitchens and bathrooms",offer:"Book Today",offerSub:"Pick a time that suits you",stat:"Near You",statSub:"local professionals",cta:"Book Now",cat:"Cleaning",c:["#8B11CD","#354ADA","#6B21FD"]},
+ {title:"Trusted Mechanics",sub:"Bike and car servicing near you",offer:"Book Today",offerSub:"Pick a time that suits you",stat:"Near You",statSub:"local professionals",cta:"Book Now",cat:"Mechanic",c:["#5B2EE8","#8E90E9","#354ADA"]}];
+const HOUSE_ADS=(CFG&&Array.isArray(CFG.houseAds)&&CFG.houseAds.length)?CFG.houseAds:ADV.map((a,i)=>i?a:Object.assign({},a,(CFG&&CFG.houseAd)||{}));
 const NURSE_SVG='<svg viewBox="0 0 160 200" aria-hidden="true" focusable="false"><path d="M6 200c0-40 31-60 74-60s74 20 74 60z" fill="#2F7BE0"/><rect x="68" y="108" width="24" height="38" rx="10" fill="#F1BE9B"/><path d="M56 142l24 32 24-32c10 6 20 14 26 26l8 32H22l8-32c6-12 16-20 26-26z" fill="#2569C9"/><path d="M62 142l18 26 18-26z" fill="#F8D2B4"/><ellipse cx="80" cy="84" rx="33" ry="39" fill="#F8D2B4"/><path d="M45 88c-8-42 14-66 40-66 31 0 45 26 33 66-3-26-14-38-40-40-19 0-30 11-33 40z" fill="#4B2A1D"/><circle cx="68" cy="88" r="3.2" fill="#3A2A25"/><circle cx="92" cy="88" r="3.2" fill="#3A2A25"/><path d="M69 103c6 7 16 7 22 0" stroke="#C0594C" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="60" cy="99" r="5" fill="#F3A9A0" opacity=".55"/><circle cx="100" cy="99" r="5" fill="#F3A9A0" opacity=".55"/><path d="M50 152c-7 22 1 40 18 46" stroke="#D5DCEC" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
-const adHouseHTML=()=>`<span class="adh-ill" aria-hidden="true">${HOUSE_AD.img?`<img src="${esc(HOUSE_AD.img)}" alt="">`:NURSE_SVG}</span><div class="adh-body"><h3 class="adh-t">${esc(HOUSE_AD.title)}</h3><p class="adh-s">${esc(HOUSE_AD.sub)}</p><div class="adh-row"><div class="adh-o"><b>${esc(HOUSE_AD.offer)}</b><small>${esc(HOUSE_AD.offerSub)}</small></div><div class="adh-st"><b>${esc(HOUSE_AD.stat)}</b><small>${esc(HOUSE_AD.statSub)}</small></div></div><button type="button" class="adh-cta" onclick="adCTA()">${esc(HOUSE_AD.cta)}</button></div>`;
-let homeAdEl=null;
-function adShow(){const h=document.getElementById("adReal"),hs=document.getElementById("adHouse");if(!h||!hs)return;
- if(!hs.firstChild)hs.innerHTML=adHouseHTML();
- if(homeAdEl||!h.offsetWidth)return;
+const adSlideHTML=(a,i)=>{const c=a.c||["#6B21FD","#8B11CD","#354ADA"];return `<div class="adslide" role="group" aria-roledescription="slide" aria-label="${i+1} of ${HOUSE_ADS.length}"><article class="adhouse" style="--b:${c[0]};--c1:${c[1]};--c2:${c[2]}"><span class="adh-ill" aria-hidden="true">${a.img?`<img src="${esc(a.img)}" alt="">`:(i===0&&!a.cat?NURSE_SVG:(i===0&&a.cat==="Nursing"?NURSE_SVG:`<span class="adh-ico">${FI[a.cat]||FI.tag}</span>`))}</span><div class="adh-body"><h3 class="adh-t">${esc(a.title||"")}</h3><p class="adh-s">${esc(a.sub||"")}</p><div class="adh-row"><div class="adh-o"><b>${esc(a.offer||"")}</b><small>${esc(a.offerSub||"")}</small></div><div class="adh-st"><b>${esc(a.stat||"")}</b><small>${esc(a.statSub||"")}</small></div></div><button type="button" class="adh-cta" onclick="adCTA(${i})">${esc(a.cta||"Book Now")}</button></div></article>${i===0?'<div class="adreal" id="adReal"></div>':""}</div>`};
+let homeAdEl=null,adRaf=0,adReady=false;
+function adM(){const t=document.getElementById("adTrack"),s=t&&t.querySelector(".adslide");if(!s)return null;const w=s.getBoundingClientRect().width,g=parseFloat(getComputedStyle(t).columnGap)||0,step=w+g,per=Math.max(1,Math.round((t.clientWidth+g)/step)),n=t.children.length;return{t,step,per,pages:Math.max(1,n-per+1),n}}
+function adIdx(m){return Math.max(0,Math.min(m.pages-1,Math.round(m.t.scrollLeft/m.step)))}
+function adGo(i){const m=adM();if(!m)return;const k=Math.max(0,Math.min(m.pages-1,i));m.t.scrollTo({left:k*m.step,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+function adStep(d){const m=adM();if(m)adGo(adIdx(m)+d)}
+function adSync(){const m=adM();if(!m||!m.step)return;const i=adIdx(m),d=document.getElementById("adDots");
+ if(d.dataset.n!==String(m.pages)){d.dataset.n=String(m.pages);d.innerHTML=Array.from({length:m.pages},(_,k)=>`<button type="button" aria-label="Show banner ${k+1}" onclick="adGo(${k})"></button>`).join("")}
+ [...d.children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-current",k===i?"true":"false")});
+ document.getElementById("adPrev").disabled=i<=0;document.getElementById("adNext").disabled=i>=m.pages-1;
+ [...m.t.children].forEach((sl,k)=>{sl.inert=!(k>=i&&k<i+m.per)})}
+function adInit(){if(adReady)return;adReady=true;const t=document.getElementById("adTrack");
+ t.addEventListener("scroll",()=>{cancelAnimationFrame(adRaf);adRaf=requestAnimationFrame(adSync)},{passive:true});
+ t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();adStep(1)}else if(e.key==="ArrowLeft"){e.preventDefault();adStep(-1)}});
+ if(window.ResizeObserver)new ResizeObserver(()=>adSync()).observe(t);else addEventListener("resize",adSync);adSync()}
+function adShow(){const t=document.getElementById("adTrack");if(!t)return;
+ if(!t.firstChild){t.innerHTML=HOUSE_ADS.map(adSlideHTML).join("");adInit()}
+ const h=document.getElementById("adReal");if(!h||homeAdEl||!h.offsetWidth)return;
  const a=document.createElement("ins");a.className="adsbygoogle";a.style.display="block";a.setAttribute("data-ad-client",AD_CLIENT);a.setAttribute("data-ad-slot",AD_SLOT_HOME);a.setAttribute("data-ad-format","auto");a.setAttribute("data-full-width-responsive","true");
  h.appendChild(a);homeAdEl=a;try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}
-function adCTA(){if(HOUSE_AD.cat&&CATS.includes(HOUSE_AD.cat))pickCat(HOUSE_AD.cat);setTimeout(()=>{const e=document.querySelector(".wkrow");if(e)e.scrollIntoView({behavior:"smooth",block:"start"})},60)}
+function adCTA(i){const a=HOUSE_ADS[i]||{};if(a.cat&&CATS.includes(a.cat))pickCat(a.cat);setTimeout(()=>{const e=document.querySelector(".wkrow");if(e)e.scrollIntoView({behavior:"smooth",block:"start"})},60)}
 function home(){
  syncCats();const prevC=document.getElementById("cats"),y0=prevC?scrollY:null;{const a=document.getElementById("cats"),b=document.querySelector("#view .status");if(a)HS.cats=a.scrollLeft;if(b)HS.st=b.scrollLeft}
  const jobs=shown(),svcs=shownS(),aus=authors(),src=S.services;const web=isWeb();
@@ -3020,16 +3149,13 @@ function home(){
  <div class="sact" id="sact">${searchActHTML(searchModel())}</div>
  <div id="sres" class="sdd ${sOpen&&searchModel()?"open":""}" aria-live="polite">${sOpen&&searchModel()?results():""}</div>
 </div>
- <div class="row"><h2>Status</h2><span>${String(aus.length).padStart(2,"0")}</span></div>
- <div class="status"><button class="st" onclick="openAdd()" aria-label="Add status post">${photoOf(S.name)?`<div class="av addt hasph" style="${abg(S.name)}"><span class="plusb" aria-hidden="true">${DI.plus}</span></div>`:`<div class="av addt">${DI.plus}</div>`}<b>Add</b></button>${aus.map(n=>{const me=n===S.name,l=S.stories.filter(x=>x.by===n),seen=me||l.every(x=>x.v.includes(S.name)),tot=l.reduce((a,x)=>a+x.v.length,0);
- return `<button class="st" data-n="${esc(n)}" onclick="openStory(this.dataset.n)" aria-label="${me?`Your status, ${tot} views`:`View status of ${esc(n)}`}"><div class="av ring ${seen?"seen":""}" style="${abg(n)}">${ait(n)}</div><b>${me?"You":esc(n.split(" ")[0])}</b>${me?`<small>${DI.eye}${tot}</small>`:""}</button>`}).join("")}</div>
  <div class="row"><h2>Category</h2><span>${String(CATS.length-1).padStart(2,"0")}</span></div>
  <div class="catwrap"><button class="cnav l" id="cl" onclick="scrollCats(-1)" aria-label="Scroll categories left" disabled>${CHL}</button><div class="cats" id="cats" role="group" aria-label="Filter posts by category" onscroll="catEdges()"><button class="cat" style="--c:#6d28d9;--ct:#6d28d926" aria-pressed="${S.cat==='All'}" onclick="pickCat('All')" aria-label="All categories, ${src.length} posts"><span class="ce" aria-hidden="true">${FALL}</span><b>All</b><small>${src.length} post${src.length===1?"":"s"}</small></button>${CATS.slice(1).map(c=>{const n=src.filter(j=>j.c===c).length;return `<button class="cat" style="${cTile(c)}" aria-pressed="${S.cat===c}" onclick="toggleCat('${c}')" aria-label="${c}, ${n} posts"><span class="ce" aria-hidden="true">${cIcon(c)}</span><b>${c}</b><small>${n} post${n===1?"":"s"}</small></button>`}).join("")}</div><button class="cnav r" id="cr" onclick="scrollCats(1)" aria-label="Scroll categories right">${CHR}</button></div>
  <p class="cnt" style="margin:-4px 0 12px;min-height:0" id="locnote"><span id="syncchip">${syncChip()}</span></p>
  ${pushBanner()}<div class="row wkrow"><div class="wkh"><h2>Posts</h2><span>${String(svcs.length).padStart(2,"0")}</span></div></div>
  <div class="list">${listS(svcs)}</div>`;
  const stl=document.querySelector("#view .status");if(stl)stl.scrollLeft=HS.st;const c=document.getElementById("cats");if(c){c.scrollLeft=HS.cats;const sel=HS.reveal?c.querySelector("[aria-pressed=true]"):null;HS.reveal=0;if(sel){const cr=c.getBoundingClientRect(),sr=sel.getBoundingClientRect();if(sr.left<cr.left)c.scrollLeft+=sr.left-cr.left-8;else if(sr.right>cr.right)c.scrollLeft+=sr.right-cr.right+8}catEdges()}
- adShow();if(y0!==null&&Math.abs(scrollY-y0)>2)scrollTo(0,y0)}
+ statusTop();adShow();if(y0!==null&&Math.abs(scrollY-y0)>2)scrollTo(0,y0)}
 function historyView(){const h=S.hist;
  view.innerHTML=`<button class="btn alt" style="padding:6px 16px;margin-bottom:14px" onclick="go('profile')">‹ Back</button><div class="row"><h2>Booking history</h2><span>${String(h.length).padStart(2,"0")}</span></div>
  <div class="set hgrid">${h.length?h.map(x=>`<div class="hi"><div class="t"><b>${esc(x.t)}</b><span class="pill ${esc(x.s)}">${esc(x.s==="Requested"?"Pending":x.s)}</span></div><small>${esc(x.who)} · ${esc(x.d)}</small><b style="color:var(--plum)">${x.k==="earn"?mEarn():DI.rupee}${esc(x.a)}</b></div>`).join(""):`<div class="empty">No bookings yet. Requests you send will show up here.</div>`}</div>`}
